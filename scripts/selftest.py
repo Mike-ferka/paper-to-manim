@@ -30,6 +30,7 @@ W = "            self.play(Write(rate), run_time=tracker.duration)"
 CASES = [  # name, old text, new text, gate that must fail, text that must appear in the report
     ("syntax error", "as tracker:\n            rate", "as tracker\n            rate", "1 syntax", "line 9"),
     ("forbidden import", "import shared", "import shared, os", "1 syntax", "'os' is not allowed"),
+    ("file access through numpy", W, W + '\n            np.fromfile("x")', "1 syntax", "reaches files"),
     ("old 3b1b API", "Write(rate)", "ShowCreation(rate)", "1 syntax", "use Create"),
     ("text off screen", W, W + "\n            self.play(rate.animate.shift(RIGHT * 7))", "2 layout", "past the right edge"),
     ("overlapping text", W, W + '\n            self.play(Write(txt("overlap")))', "2 layout", "overlaps"),

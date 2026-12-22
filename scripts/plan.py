@@ -56,9 +56,9 @@ def lint(root, p, u, cfg):
         used.add(s.get("concept"))
         beats = s.get("beats", [])
         secs = sum(speech_seconds(b.get("say", ""), t["words_per_minute"]) for b in beats)
-        lo, hi = t["min_seconds"], t["max_seconds"]
+        lo, hi = round(t["min_seconds"] * 1.1), t["max_seconds"]  # real voices often read a little faster than the estimate
         if not lo <= secs <= hi:
-            msg = f"{sid}: about {secs:.0f}s of narration; target is {lo}-{hi}s"
+            msg = f"{sid}: about {secs:.0f}s of narration; plan for {lo}-{hi}s" + (f" (add about {(lo - secs) * t['words_per_minute'] / 60:.0f} words)" if secs < lo else "")
             (W if s.get("duration_reason") else E).append(msg + ("" if s.get("duration_reason") else " (or add \"duration_reason\")"))
         live: dict[str, int] = {}
         crowded = (0, 0)

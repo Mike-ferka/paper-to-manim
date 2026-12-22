@@ -374,7 +374,7 @@ class _Audit:
                 self.add("warnings", ("shape", id(m)), f"a {type(m).__name__} extends {d:.2f} units past the frame.", scene)
 
     def beat(self, scene, text, speech, busy):
-        self.data["beats"].append({"n": scene._beat, "text": remove_bookmarks(text or ""), "speech": round(speech, 2), "animation": round(busy, 2)})
+        self.data["beats"].append({"n": scene._beat, "text": remove_bookmarks(text or ""), "speech": round(speech, 2), "animation": round(busy, 2), "end": round(float(scene.renderer.time), 2)})
         if busy - speech > 1.0:
             self.add("warnings", ("silence", scene._beat), f"animations run {busy - speech:.1f}s longer than the sentence, leaving silence. Shorten run_time or add narration.", scene)
         if speech - busy > 4.0:

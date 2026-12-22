@@ -150,6 +150,10 @@ Each project has an `explainer.json`:
 - [`examples/state-estimation-book`](examples/state-estimation-book): a small book written for testing, with storyboards, scenes, glossary and a finished chapter. Chapter 4 reuses the colors and drawings of Chapter 2.
 - [`examples/singer-1970`](examples/singer-1970): scene source and transcript for a real paper on tracking maneuvering targets.
 
+## Autopilot: run it with an open model
+
+[`autopilot/`](autopilot) runs the same workflow with no interactive agent, using any model behind an OpenAI-compatible API. It includes a benchmark that compares models on the same paper. It is experimental.
+
 ## Limits
 
 - **Review the math.** The gates check layout, timing and errors. They cannot tell whether an explanation is right or good.
@@ -168,6 +172,7 @@ SKILL.md          instructions the agent follows
 scripts/          ingest, glossary, plan, gates, render, check_env, selftest
 assets/           runtime copied into each project (video_kit.py, settings)
 references/       guides the agent reads at each stage
+autopilot/        unattended runs with open models, and a model benchmark
 docs/             design notes and troubleshooting, for people
 examples/         finished work to learn from
 ```

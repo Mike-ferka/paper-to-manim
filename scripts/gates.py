@@ -19,6 +19,9 @@ MAX_RETRIES = 5
 ALLOWED = {"manim", "manim_voiceover", "numpy", "math", "random", "itertools", "functools", "collections", "typing", "dataclasses",
            "__future__", "scipy", "theme", "video_kit", "shared"}
 BANNED_CALLS = {"eval", "exec", "compile", "open", "__import__", "input", "globals", "breakpoint"}
+# numpy and manim can touch the disk; scene code is written by a model from someone else's document, so refuse those calls.
+FILE_ATTRS = {"load", "loadtxt", "genfromtxt", "fromfile", "tofile", "savetxt", "savez", "savez_compressed", "memmap", "DataSource",
+              "ctypeslib", "f2py", "open_memmap", "environ", "system", "popen", "subprocess", "sys", "os", "read_text", "write_text", "read_bytes", "write_bytes"}
 OLD_API = {"ShowCreation": "Create", "TextMobject": "Text or Tex", "TexMobject": "MathTex", "TexText": "Tex", "OldTex": "MathTex",
            "FadeInFromDown": "FadeIn(m, shift=UP)", "FadeInFrom": "FadeIn(m, shift=...)", "FadeOutAndShift": "FadeOut(m, shift=...)",
            "FadeInFromLarge": "FadeIn(m, scale=...)", "GraphScene": "Axes", "ShowPassingFlashAround": "Circumscribe", "CircleIndicate": "Indicate or Circumscribe",
@@ -47,6 +50,8 @@ def gate_syntax(src: str, path: Path, scene: dict, root: Path):
         elif isinstance(n, ast.Attribute):
             if n.attr.startswith("__") and n.attr != "__init__":
                 E.append(f"line {ln}: access to {n.attr} is not allowed in a scene")
+            elif n.attr in FILE_ATTRS:
+                E.append(f"line {ln}: .{n.attr} reaches files or the system, which a scene may not do")
             elif n.attr in OLD_METHODS:
                 E.append(f"line {ln}: .{n.attr}() is not in current Manim Community; use {OLD_METHODS[n.attr]}")
         elif isinstance(n, ast.Name) and n.id in OLD_API:

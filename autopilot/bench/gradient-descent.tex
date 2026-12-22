@@ -1,0 +1,28 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage{amsmath,amssymb,graphicx,tikz}
+\title{Step Size and Curvature in Gradient Descent}\author{A. Sample}\date{}
+\begin{document}\maketitle
+\begin{abstract}We study why gradient descent on a quadratic bowl converges, oscillates or diverges as the step size grows.\end{abstract}
+\section{Introduction}
+Gradient descent follows the negative slope of a function. The only knob is the step size $\eta$. Small values crawl; large values overshoot. We make this precise for a quadratic, following earlier work \cite{a}. The analysis is elementary, but it explains behaviour seen in much larger models, where curvature varies strongly between directions.
+\section{Problem Setup}
+Consider the function
+\begin{equation} f(x) = \tfrac{1}{2}\lambda x^2, \qquad \lambda > 0. \end{equation}
+The curvature $\lambda$ controls how steep the bowl is. The update rule is
+\begin{equation} x_{k+1} = x_k - \eta \nabla f(x_k). \end{equation}
+\subsection{Contraction Factor}
+Substituting the gradient $\nabla f(x)=\lambda x$ gives
+\begin{equation} x_{k+1} = (1-\eta\lambda)\,x_k = (1-\eta\lambda)^{k+1} x_0 . \end{equation}
+Each step multiplies the error by the same number, so the whole trajectory is a geometric sequence.
+\section{Convergence Regimes}
+The iterates shrink exactly when $|1-\eta\lambda|<1$, so
+\begin{equation} 0 < \eta < \frac{2}{\lambda}. \end{equation}
+For $\eta<1/\lambda$ the iterates approach from one side. Between $1/\lambda$ and $2/\lambda$ they hop across the minimum while still shrinking. Beyond $2/\lambda$ every hop lands further away.
+\begin{figure}[h]\centering\begin{tikzpicture}[scale=.6]\draw[->](-2,0)--(2,0);\draw[->](0,0)--(0,3);\draw[thick,domain=-1.7:1.7]plot(\x,{\x*\x});\end{tikzpicture}\caption{A quadratic bowl with curvature $\lambda$.}\end{figure}
+In several dimensions the largest eigenvalue sets the limit,
+\begin{equation} \eta < \frac{2}{\lambda_{\max}(H)}, \qquad \kappa = \frac{\lambda_{\max}}{\lambda_{\min}} . \end{equation}
+A large condition number $\kappa$ forces small steps along the steep axis and slow progress along the flat one.
+\section{Conclusion}
+The step size must respect the steepest direction.
+\begin{thebibliography}{1}\bibitem{a} B. Author. A made-up reference. 1999.\end{thebibliography}
+\end{document}

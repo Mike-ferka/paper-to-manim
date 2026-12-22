@@ -75,7 +75,7 @@ A long chapter has several sub-topics in `subtopics.json`. Use them to spread th
 
 ## Shape of a good scene
 
-At 150 words a minute, 60-150 seconds is about 140-350 words, or 10-20 beats.
+At 150 words a minute, 60-150 seconds is about 150-350 words, or 11-20 beats. Plan for at least 66 seconds, because real voices often run a little faster than the estimate.
 
 1. **Open on a question or a tension**, with something already on screen. Not a title card, not "in this video".
 2. **Picture first, symbols second.** Show the thing happening, then write the formula as a name for what was just seen.

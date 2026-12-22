@@ -1,0 +1,98 @@
+name: Model test
+
+# Runs only when started by hand. Costs money: it calls paid models with the AI_GATEWAY_API_KEY secret.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Writer models to compare (JSON list)
+        default: '["deepseek/deepseek-v4.1-flash", "moonshotai/kimi-k3.1-pro", "nvidia/nemotron-3-ultra-550b-a55b"]'
+      max_usd:
+        description: Spending limit per model, in dollars
+        default: "3"
+      units:
+        description: Sections of the test paper
+        default: "2,3"
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install system packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libcairo2-dev libpango1.0-dev pkg-config texlive-latex-extra texlive-fonts-extra texlive-science dvisvgm cm-super
+      - name: Install Python packages
+        run: pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/paper-to-manim
+          key: kokoro-v1.0
+      - name: Install the voice
+        run: python scripts/check_env.py --get-voice
+      - name: Make the videos
+        env:
+          KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+          MODEL: ${{ matrix.model }}
+          MAX_USD: ${{ inputs.max_usd }}
+          UNITS: ${{ inputs.units }}
+        run: |
+          # The engine reads the key once and deletes the file. The clean environment keeps it away from model-written code.
+          printf '%s' "$KEY" > "$RUNNER_TEMP/key"
+          exec env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" \
+            python autopilot/engine.py autopilot/bench/gradient-descent.pdf "$RUNNER_TEMP/run" \
+            --kind paper --units "$UNITS" --model "$MODEL" --max-usd "$MAX_USD" --key-file "$RUNNER_TEMP/key"
+      - name: Collect results
+        if: always()
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          slug=$(printf '%s' "$MODEL" | tr -c 'a-zA-Z0-9.\n' '-')
+          echo "slug=$slug" >> "$GITHUB_ENV"
+          mkdir -p "results/$slug"
+          cd "$RUNNER_TEMP/run"
+          { find . -path ./build -prune -o -type f -print
+            [ -d build ] && find ./build \( -name beats.png -o -name FAILED.md -o -name state.json \) || true
+          } | tar -cf - -T - | tar -xf - -C "$GITHUB_WORKSPACE/results/$slug"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-${{ env.slug }}
+          path: results
+          retention-days: 30
+
+  report:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: run-*
+          path: runs
+          merge-multiple: true
+      - run: python3 autopilot/bench_report.py runs report >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison
+          path: report
+          retention-days: 30
