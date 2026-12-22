@@ -1,0 +1,124 @@
+{
+  "entries": [
+    {
+      "id": "z1",
+      "kind": "symbol",
+      "latex": "z_1",
+      "spoken": "the first reading",
+      "meaning": "first sensor reading",
+      "visual": "blue bell curve",
+      "first_unit": "ch02-combining-two-guesses",
+      "units": [
+        "ch02-combining-two-guesses"
+      ],
+      "color": "#58C4DD"
+    },
+    {
+      "id": "z2",
+      "kind": "symbol",
+      "latex": "z_2",
+      "spoken": "the second reading",
+      "meaning": "second sensor reading",
+      "visual": "coral bell curve",
+      "first_unit": "ch02-combining-two-guesses",
+      "units": [
+        "ch02-combining-two-guesses"
+      ],
+      "color": "#FC6255"
+    },
+    {
+      "id": "var1",
+      "kind": "symbol",
+      "latex": "\\sigma_1^2",
+      "spoken": "the first variance",
+      "meaning": "spread of sensor one",
+      "visual": "",
+      "first_unit": "ch02-combining-two-guesses",
+      "units": [
+        "ch02-combining-two-guesses"
+      ],
+      "color": "#58C4DD"
+    },
+    {
+      "id": "var2",
+      "kind": "symbol",
+      "latex": "\\sigma_2^2",
+      "spoken": "the second variance",
+      "meaning": "spread of sensor two",
+      "visual": "",
+      "first_unit": "ch02-combining-two-guesses",
+      "units": [
+        "ch02-combining-two-guesses"
+      ],
+      "color": "#FC6255"
+    },
+    {
+      "id": "gain",
+      "kind": "symbol",
+      "latex": "K",
+      "spoken": "the weight",
+      "meaning": "share of trust given to the second source",
+      "visual": "",
+      "first_unit": "ch02-combining-two-guesses",
+      "units": [
+        "ch02-combining-two-guesses",
+        "ch04-the-kalman-filter"
+      ],
+      "color": "#FFD866"
+    },
+    {
+      "id": "xhat",
+      "kind": "symbol",
+      "latex": "\\hat{x}",
+      "spoken": "the blend",
+      "meaning": "fused estimate",
+      "visual": "mint bell curve",
+      "first_unit": "ch02-combining-two-guesses",
+      "units": [
+        "ch02-combining-two-guesses",
+        "ch04-the-kalman-filter"
+      ],
+      "color": "#83C167"
+    },
+    {
+      "id": "pvar",
+      "kind": "symbol",
+      "latex": "P",
+      "spoken": "the blended variance",
+      "meaning": "spread of the fused estimate",
+      "visual": "",
+      "first_unit": "ch02-combining-two-guesses",
+      "units": [
+        "ch02-combining-two-guesses",
+        "ch04-the-kalman-filter"
+      ],
+      "color": "#83C167"
+    },
+    {
+      "id": "zk",
+      "kind": "symbol",
+      "latex": "z_k",
+      "spoken": "the measurement",
+      "meaning": "reading at this step",
+      "visual": "coral bell curve",
+      "first_unit": "ch04-the-kalman-filter",
+      "units": [
+        "ch04-the-kalman-filter"
+      ],
+      "color": "#FC6255"
+    },
+    {
+      "id": "noise_r",
+      "kind": "symbol",
+      "latex": "r",
+      "spoken": "the sensor variance",
+      "meaning": "measurement noise",
+      "visual": "",
+      "first_unit": "ch04-the-kalman-filter",
+      "units": [
+        "ch04-the-kalman-filter"
+      ],
+      "color": "#FC6255"
+    }
+  ]
+}

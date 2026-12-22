@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# project folders and renders
+/projects/
+media/
+build/
+*.skill
+*.onnx
+voices-*.bin

@@ -1,0 +1,10 @@
+Combining Two Guesses
+=====================
+
+[0:00] Blending two sensors
+
+Two sensors measure the position of the same robot, and they do not agree. The first sensor is vague, so its bell curve is low and wide. The second sensor is sharp, so its curve is tall and narrow. We could pick a favorite, but throwing away a measurement wastes real information. Instead, we start at the first reading and slide part of the way toward the second. One number, the weight, decides how far we slide. At zero, the blend sits exactly on the first reading and ignores the second. At one, it jumps all the way over and trusts only the second. Every weight in between is a compromise, and the blend has its own bell curve. Watch its height as the weight changes, because a taller curve means less doubt. Near the sharper sensor, the blend becomes taller than either curve we started with. Two imperfect guesses have combined into one that is better than both.
+
+[1:03] Finding the best weight
+
+How do we find the weight that leaves the least doubt? Let us draw the variance of the blend for every possible weight. The shape is a parabola, high at both ends and low in the middle. On the left we trust only the first sensor, so we keep all of its spread. On the right we trust only the second sensor, and keep all of its spread instead. Somewhere between them, the curve touches its lowest point. At that point the slope is flat, and that is the condition we solve. The answer is the first variance divided by the sum of both variances. Now suppose the first sensor gets worse, so its variance grows. The lowest point slides right, which gives more trust to the second sensor. If the first sensor improves instead, the best weight slides back to the left, and we lean on that sensor again. The formula simply leans toward whichever sensor has earned more trust.

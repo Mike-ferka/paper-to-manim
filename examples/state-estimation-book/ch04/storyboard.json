@@ -1,0 +1,148 @@
+{
+ "scenes": [
+  {
+   "id": "s01_predict_correct",
+   "class_name": "PredictCorrect",
+   "title": "Predict, then correct",
+   "concept": "loop",
+   "beats": [
+    {
+     "say": "The Kalman filter tracks something that will not sit still, such as a robot or an aircraft.",
+     "action": "estimate curve appears on a track",
+     "enter": [
+      "track",
+      "estimate"
+     ],
+     "uses": [],
+     "exit": []
+    },
+    {
+     "say": "It begins with a guess, drawn as the same bell curve we used for blending.",
+     "action": "estimate is labelled",
+     "enter": [
+      "label"
+     ],
+     "uses": [
+      "estimate"
+     ],
+     "exit": []
+    },
+    {
+     "say": "First comes the prediction, which pushes the curve forward along the track.",
+     "action": "estimate slides right",
+     "enter": [
+      "step"
+     ],
+     "uses": [
+      "estimate"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Moving adds uncertainty, so the curve also spreads out and sinks.",
+     "action": "estimate widens and flattens",
+     "enter": [],
+     "uses": [
+      "estimate"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Then a sensor reports where it thinks the object is.",
+     "action": "measurement curve drops in",
+     "enter": [
+      "measurement"
+     ],
+     "uses": [
+      "track"
+     ],
+     "exit": [
+      "label"
+     ]
+    },
+    {
+     "say": "This is exactly the two sensor problem from chapter two.",
+     "action": "both curves pulse together",
+     "enter": [],
+     "uses": [
+      "estimate",
+      "measurement"
+     ],
+     "exit": []
+    },
+    {
+     "say": "The gain is the best weight again, with the prediction playing the first sensor.",
+     "action": "gain formula writes in",
+     "enter": [
+      "formula"
+     ],
+     "uses": [
+      "estimate"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Correcting pulls the estimate toward the measurement, and makes it narrow again.",
+     "action": "estimate slides toward measurement and sharpens",
+     "enter": [
+      "step2"
+     ],
+     "uses": [
+      "estimate",
+      "measurement"
+     ],
+     "exit": [
+      "step"
+     ]
+    },
+    {
+     "say": "Now the cycle repeats, with a prediction that widens and a correction that sharpens.",
+     "action": "one full cycle plays",
+     "enter": [],
+     "uses": [
+      "estimate",
+      "measurement"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Each pass leaves the curve a little more certain than the last one.",
+     "action": "another full cycle plays",
+     "enter": [],
+     "uses": [
+      "estimate",
+      "measurement"
+     ],
+     "exit": []
+    },
+    {
+     "say": "After a few rounds the widening and the sharpening cancel out.",
+     "action": "a third cycle ends with the same shape",
+     "enter": [],
+     "uses": [
+      "estimate"
+     ],
+     "exit": []
+    },
+    {
+     "say": "The gain stops changing, and the filter has learned how much to trust its sensor.",
+     "action": "gain formula is boxed",
+     "enter": [
+      "box"
+     ],
+     "uses": [
+      "formula"
+     ],
+     "exit": [
+      "step2",
+      "measurement"
+     ]
+    }
+   ],
+   "persistent": [
+    "track",
+    "estimate"
+   ]
+  }
+ ]
+}

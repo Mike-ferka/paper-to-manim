@@ -1,0 +1,7 @@
+manim>=0.18
+manim-voiceover[gtts]>=0.3.7
+pymupdf
+pymupdf4llm
+ebooklib
+beautifulsoup4
+lxml

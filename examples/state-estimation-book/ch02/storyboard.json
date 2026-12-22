@@ -1,0 +1,300 @@
+{
+ "scenes": [
+  {
+   "id": "s01_blend",
+   "class_name": "BlendTwoSensors",
+   "title": "Blending two sensors",
+   "concept": "blend",
+   "beats": [
+    {
+     "say": "Two sensors measure the position of the same robot, and they do not agree.",
+     "action": "both bell curves rise from one shared axis",
+     "enter": [
+      "axis",
+      "curve1",
+      "curve2"
+     ],
+     "uses": [],
+     "exit": []
+    },
+    {
+     "say": "The first sensor is vague, so its bell curve is low and wide.",
+     "action": "first curve is highlighted and labelled",
+     "enter": [
+      "label1"
+     ],
+     "uses": [
+      "curve1"
+     ],
+     "exit": []
+    },
+    {
+     "say": "The second sensor is sharp, so its curve is tall and narrow.",
+     "action": "second curve is highlighted and labelled",
+     "enter": [
+      "label2"
+     ],
+     "uses": [
+      "curve2"
+     ],
+     "exit": []
+    },
+    {
+     "say": "We could pick a favorite, but throwing away a measurement wastes real information.",
+     "action": "first curve dims and returns",
+     "enter": [],
+     "uses": [
+      "curve1",
+      "curve2"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Instead, we start at the first reading and slide part of the way toward the second.",
+     "action": "blend marker appears and an arrow points across",
+     "enter": [
+      "marker"
+     ],
+     "uses": [
+      "curve1",
+      "curve2"
+     ],
+     "exit": []
+    },
+    {
+     "say": "One number, the weight, decides how far we slide.",
+     "action": "blend equation writes in at the top",
+     "enter": [
+      "equation"
+     ],
+     "uses": [
+      "marker"
+     ],
+     "exit": [
+      "label1",
+      "label2"
+     ]
+    },
+    {
+     "say": "At zero, the blend sits exactly on the first reading and ignores the second.",
+     "action": "marker sits left, weight readout shows zero",
+     "enter": [
+      "readout"
+     ],
+     "uses": [
+      "marker"
+     ],
+     "exit": []
+    },
+    {
+     "say": "At one, it jumps all the way over and trusts only the second.",
+     "action": "marker travels to the second mean while the readout climbs to one",
+     "enter": [],
+     "uses": [
+      "marker",
+      "readout"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Every weight in between is a compromise, and the blend has its own bell curve.",
+     "action": "marker returns and the blended curve grows around it",
+     "enter": [
+      "blend"
+     ],
+     "uses": [
+      "marker",
+      "readout"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Watch its height as the weight changes, because a taller curve means less doubt.",
+     "action": "weight sweeps and the blended curve stretches",
+     "enter": [],
+     "uses": [
+      "blend",
+      "readout"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Near the sharper sensor, the blend becomes taller than either curve we started with.",
+     "action": "blend settles at the best weight",
+     "enter": [],
+     "uses": [
+      "blend",
+      "curve2"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Two imperfect guesses have combined into one that is better than both.",
+     "action": "readout leaves and the blend is outlined",
+     "enter": [],
+     "uses": [
+      "blend"
+     ],
+     "exit": [
+      "marker",
+      "readout"
+     ]
+    }
+   ],
+   "persistent": [
+    "axis",
+    "curve1",
+    "curve2",
+    "equation"
+   ]
+  },
+  {
+   "id": "s02_best_weight",
+   "class_name": "BestWeight",
+   "title": "Finding the best weight",
+   "concept": "best_weight",
+   "beats": [
+    {
+     "say": "How do we find the weight that leaves the least doubt?",
+     "action": "question equation for the weight appears",
+     "enter": [
+      "question"
+     ],
+     "uses": [],
+     "exit": []
+    },
+    {
+     "say": "Let us draw the variance of the blend for every possible weight.",
+     "action": "axes are drawn as the question leaves",
+     "enter": [
+      "axes"
+     ],
+     "uses": [],
+     "exit": [
+      "question"
+     ]
+    },
+    {
+     "say": "The shape is a parabola, high at both ends and low in the middle.",
+     "action": "parabola is traced left to right",
+     "enter": [
+      "parabola"
+     ],
+     "uses": [
+      "axes"
+     ],
+     "exit": []
+    },
+    {
+     "say": "On the left we trust only the first sensor, so we keep all of its spread.",
+     "action": "dot appears at the left end with a label",
+     "enter": [
+      "dot",
+      "left_label"
+     ],
+     "uses": [
+      "parabola"
+     ],
+     "exit": []
+    },
+    {
+     "say": "On the right we trust only the second sensor, and keep all of its spread instead.",
+     "action": "dot rolls to the right end with a label",
+     "enter": [
+      "right_label"
+     ],
+     "uses": [
+      "dot",
+      "parabola"
+     ],
+     "exit": []
+    },
+    {
+     "say": "Somewhere between them, the curve touches its lowest point.",
+     "action": "dot rolls down to the minimum",
+     "enter": [],
+     "uses": [
+      "dot",
+      "parabola"
+     ],
+     "exit": []
+    },
+    {
+     "say": "At that point the slope is flat, and that is the condition we solve.",
+     "action": "tangent line rotates until it is level",
+     "enter": [
+      "tangent"
+     ],
+     "uses": [
+      "dot"
+     ],
+     "exit": []
+    },
+    {
+     "say": "The answer is the first variance divided by the sum of both variances.",
+     "action": "formula for the weight writes in",
+     "enter": [
+      "formula"
+     ],
+     "uses": [
+      "dot"
+     ],
+     "exit": [
+      "left_label",
+      "right_label"
+     ]
+    },
+    {
+     "say": "Now suppose the first sensor gets worse, so its variance grows.",
+     "action": "left side of the parabola lifts",
+     "enter": [],
+     "uses": [
+      "parabola",
+      "dot",
+      "formula"
+     ],
+     "exit": []
+    },
+    {
+     "say": "The lowest point slides right, which gives more trust to the second sensor.",
+     "action": "dot follows the moving minimum",
+     "enter": [],
+     "uses": [
+      "parabola",
+      "dot"
+     ],
+     "exit": []
+    },
+    {
+     "say": "If the first sensor improves instead, the best weight slides back to the left, and we lean on that sensor again.",
+     "action": "parabola drops and minimum returns left",
+     "enter": [],
+     "uses": [
+      "parabola",
+      "dot"
+     ],
+     "exit": []
+    },
+    {
+     "say": "The formula simply leans toward whichever sensor has earned more trust.",
+     "action": "formula is boxed as the graph fades",
+     "enter": [
+      "box"
+     ],
+     "uses": [
+      "formula"
+     ],
+     "exit": [
+      "axes",
+      "parabola",
+      "dot",
+      "tangent"
+     ]
+    }
+   ],
+   "persistent": [
+    "axes"
+   ]
+  }
+ ]
+}

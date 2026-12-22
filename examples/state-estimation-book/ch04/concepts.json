@@ -1,0 +1,23 @@
+{
+ "count_reason": "short chapter with one central loop",
+ "concepts": [
+  {
+   "id": "loop",
+   "title": "Predict and correct",
+   "motion_type": "state-transition",
+   "why_motion": "The estimate curve widens during prediction and narrows at each correction, which shows why the filter settles",
+   "equations": [
+    "eq01"
+   ],
+   "glossary": [
+    "gain",
+    "xhat",
+    "pvar",
+    "zk",
+    "noise_r"
+   ],
+   "subtopic": "t1"
+  }
+ ],
+ "skipped": []
+}

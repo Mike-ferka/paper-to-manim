@@ -1,0 +1,24 @@
+{
+  "tts": {
+    "provider": "auto",
+    "voice": null,
+    "lang": "en",
+    "tld": "com",
+    "speed": 1.0,
+    "resolved": "kokoro"
+  },
+  "video": {
+    "quality": "1080p",
+    "fps": 30,
+    "background": "#0F1419"
+  },
+  "timing": {
+    "min_seconds": 60,
+    "max_seconds": 150,
+    "words_per_minute": 150
+  },
+  "layout": {
+    "margin_x": 0.6,
+    "margin_y": 0.45
+  }
+}

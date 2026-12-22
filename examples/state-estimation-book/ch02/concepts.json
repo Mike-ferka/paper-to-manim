@@ -1,0 +1,43 @@
+{
+ "concepts": [
+  {
+   "id": "blend",
+   "title": "Sliding between two sensors",
+   "motion_type": "geometry",
+   "why_motion": "The blended curve slides from one sensor to the other as the weight grows, showing what the weight means",
+   "equations": [
+    "eq01"
+   ],
+   "glossary": [
+    "z1",
+    "z2",
+    "gain",
+    "xhat"
+   ],
+   "subtopic": "t1"
+  },
+  {
+   "id": "best_weight",
+   "title": "The bottom of the parabola",
+   "motion_type": "derivation",
+   "why_motion": "A dot rolls along the parabola to its lowest point, so the best weight is seen before it is derived",
+   "equations": [
+    "eq02",
+    "eq03"
+   ],
+   "glossary": [
+    "gain",
+    "pvar",
+    "var1",
+    "var2"
+   ],
+   "subtopic": "t1"
+  }
+ ],
+ "skipped": [
+  {
+   "what": "eq04 inverse variance form",
+   "why": "algebraic restatement, no motion"
+  }
+ ]
+}
