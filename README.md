@@ -178,6 +178,10 @@ Issues and pull requests are welcome. Run `python scripts/selftest.py` before yo
 
 ## Acknowledgements
 
-Built on [Manim Community](https://www.manim.community/), [manim-voiceover](https://github.com/ManimCommunity/manim-voiceover), [PyMuPDF4LLM](https://github.com/pymupdf/pymupdf4llm), [EbookLib](https://github.com/aerkalov/ebooklib) and [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). The visual style is inspired by Grant Sanderson's [3Blue1Brown](https://www.3blue1brown.com/). This project is not affiliated with him or with any of these projects. Each dependency has its own license.
+Built on [Manim Community](https://www.manim.community/), [manim-voiceover](https://github.com/ManimCommunity/manim-voiceover), [PyMuPDF4LLM](https://github.com/pymupdf/pymupdf4llm), [EbookLib](https://github.com/aerkalov/ebooklib) and [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). The visual style is inspired by Grant Sanderson's [3Blue1Brown](https://www.3blue1brown.com/). This project is not affiliated with him or with any of these projects.
 
 Use it on documents you have the right to use, and credit the authors when you share a video.
+
+## License
+
+[MIT](LICENSE). Dependencies and voice models keep their own licenses.
