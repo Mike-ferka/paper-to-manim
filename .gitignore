@@ -6,8 +6,9 @@ venv/
 
 # project folders and renders
 /projects/
-media/
-build/
+/media/
+/build/
+/demo/
 *.skill
 *.onnx
 voices-*.bin
